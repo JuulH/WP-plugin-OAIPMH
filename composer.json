@@ -9,8 +9,8 @@
 	"license" : "LGPL-3.0+",
 	"type" : "wordpress-plugin",
 	"require" : {
-		"php" : ">=7.4",
-        "picturae/oai-pmh" : "0.5.20",
+		"php" : ">=8.2",
+        "picturae/oai-pmh" : "^1.0",
         "laminas/laminas-diactoros" : "*",
         "laminas/laminas-httphandlerrunner" : "*"
 	},
@@ -21,6 +21,9 @@
 	},
 	"config" : {
 		"preferred-install" : "dist",
+		"platform" : {
+			"php" : "8.2.0"
+		},
 		"allow-plugins": {
             "composer/installers": true
         }
