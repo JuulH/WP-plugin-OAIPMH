@@ -9,6 +9,9 @@
  */
 // @see https://github.com/picturae/OaiPmh
 
+// PHP warnings printed before the XML would break the response
+ini_set( 'display_errors', '0' );
+
 // Where $repository is an instance of \Picturae\OaiPmh\Interfaces\Repository
 $repository = new \wpoaipmh\OaiPmh\Repository();
 
