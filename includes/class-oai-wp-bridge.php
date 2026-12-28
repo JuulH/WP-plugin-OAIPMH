@@ -643,10 +643,10 @@ class wpoaipmh_OAI_WP_bridge extends wpoaipmh_WP_bridge
             }
         }
         if( $from && get_class($from) == 'DateTime' ) {
-            $sql_where[] = $wpdb->prepare(' modified_date >= %s', $from->format('Y-m-d') );
+            $sql_where[] = $wpdb->prepare(' modified_date >= %s', $from->format('Y-m-d H:i:s') );
         }
         if( $until && get_class($until) == 'DateTime' ) {
-            $sql_where[] = $wpdb->prepare(' modified_date < %s', $until->format('Y-m-d') );
+            $sql_where[] = $wpdb->prepare(' modified_date <= %s', $until->format('Y-m-d H:i:s') );
         }
         
         $sql_where_full = implode(' AND ', $sql_where);

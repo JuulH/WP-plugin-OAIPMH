@@ -144,6 +144,11 @@ class Repository implements InterfaceRepository {
     		throw new BadArgumentException('Set not allowed');
     	}
     	
+    	// A date without time is parsed as 00:00:00, but until includes that whole day
+    	if( $until && preg_match( '/^\d{4}-\d{2}-\d{2}$/', $_REQUEST['until'] ?? '' ) ) {
+    		$until->setTime( 23, 59, 59 );
+    	}
+    	
     	$offset = $this->offset;
 		$no_meta = (!$metadataFormat OR $_GET['verb'] == 'ListIdentifiers') ? true : false;
     	
