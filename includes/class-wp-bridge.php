@@ -283,10 +283,14 @@ class wpoaipmh_WP_bridge
 		$was_published = 0;
 		
 		$post_title = get_the_title( $post_id );
-		$post_guid = get_permalink( $post_id );			
+		$post_guid = get_permalink( $post_id );
 
-		
-		
+		// Scheduled publishing leaves post_modified at the last edit, so use the publication date when that is later
+		$modified_date = $post->post_modified;
+		if( $post->post_status == 'publish' ) {
+			$modified_date = max( $post->post_modified, $post->post_date );
+		}
+
 		if(!$update) {
 			// New post
 			$should_create_record = true;
@@ -322,7 +326,7 @@ class wpoaipmh_WP_bridge
 			if( !$was_published ) {
 				$published_date = $wpdb->get_var( $wpdb->prepare( 'SELECT published_date FROM '.self::get_table('oai') . ' WHERE ID = %d', $post_id ) );
 				if( ! $published_date ) {
-					$published_date = $post->post_modified;
+					$published_date = $modified_date;
 				}
 				$wpdb->query(
 						$wpdb->prepare(
@@ -397,7 +401,7 @@ class wpoaipmh_WP_bridge
 
 						$post_title,
 						$post_guid,
-						$post->post_modified,
+						$modified_date,
 						$post_type,
 				        apply_filters( 'wpoaipmh/post_excerpt', $post->post_excerpt, $post_id ),
 
