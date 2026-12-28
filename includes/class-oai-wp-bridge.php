@@ -23,8 +23,15 @@ class wpoaipmh_OAI_WP_bridge extends wpoaipmh_WP_bridge
     );
 
     protected static $aggregation_level_default = '3';
-    
-    
+
+    protected $taxonomy_ids = array();
+
+    public function __construct() {
+        foreach( self::get_core_taxonomies() as $tax_core => $tax_store ) {
+            $this->taxonomy_ids[$tax_core] = self::get_taxonomy_id( $tax_core );
+        }
+    }
+
     /**
      * 
      * @param unknown $record

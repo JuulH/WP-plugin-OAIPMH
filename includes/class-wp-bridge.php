@@ -30,16 +30,6 @@ class wpoaipmh_WP_bridge
 			'post_tag'				=> 'post_tag', // Tags
 	];
 	
-	protected $taxonomy_ids = array();
-	
-	public function __construct() {
-	    
-	    foreach( self::get_core_taxonomies() as $tax_core => $tax_store ) {
-	        $this->taxonomy_ids[$tax_core] = self::get_taxonomy_id( $tax_core );
-	    }
-
-	}
-	
 	/**
 	 * @since      1.0.2
 	 * @return mixed

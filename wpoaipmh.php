@@ -69,12 +69,13 @@ if( !defined( 'WPOAIPMH_PLUGIN_LOADED' ) ) {
         $plugin_core = new wpoaipmh_Core();
         $plugin_core->run();
         
-        if( is_admin() && $plugin_core->is_installed() ) {
+        if( $plugin_core->is_installed() ) {
+            // Not limited to is_admin(): the block editor saves through REST, scheduled posts publish through cron
             $plugin_bridge = new wpoaipmh_WP_bridge();
             $plugin_bridge->run();
-            
+
             // Only load when needed
-            if( isset( $_GET['kennisnet_wpoaipmh_import_start'] ) || isset( $_GET['kennisnet_wpoaipmh_import_limit_install'] ) ) {
+            if( is_admin() && ( isset( $_GET['kennisnet_wpoaipmh_import_start'] ) || isset( $_GET['kennisnet_wpoaipmh_import_limit_install'] ) ) ) {
                 require plugin_dir_path( __FILE__ ) . 'admin/class-import-wp-bridge.php';
                 add_action ( 'init', [ 'wpoaipmh_Import_bridge', 'import_action' ], 999 ); // LATE ! You might miss taxonomies
             }
